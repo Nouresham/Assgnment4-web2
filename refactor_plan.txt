@@ -1,0 +1,68 @@
+REFACTOR PLANNING DOCUMENT - Assignment 4
+==========================================
+
+1. DATABASE CHANGES
+   - Remove employeeId from employees collection
+   - Remove shiftId from shifts collection
+   - Add employees array to shifts collection
+   - Delete assignments collection
+   - Add users collection for authentication
+   - Add security_log collection for access logs
+
+2. COLLECTIONS STRUCTURE
+
+   Before (Assignment 3):
+   employees: { _id, employeeId, name, phone }
+   shifts: { _id, shiftId, date, startTime, endTime }
+   assignments: { _id, employeeId, shiftId }
+
+   After (Assignment 4):
+   employees: { _id, name, phone }
+   shifts: { _id, date, startTime, endTime, employees: [ObjectId] }
+   users: { _id, username, password }
+   security_log: { timestamp, username, url, method, ip }
+
+3. FUNCTIONS MODIFIED
+   - getAllEmployees() - unchanged
+   - getEmployeeById() - uses _id instead of employeeId
+   - createEmployee() - no longer includes employeeId field
+   - updateEmployee() - uses _id
+   - deleteEmployee() - uses _id
+   
+   - getAllShifts() - unchanged
+   - getShiftById() - uses _id instead of shiftId
+   - createShift() - adds empty employees array
+   - updateShift() - uses _id
+   - deleteShift() - uses _id
+   
+   - getEmployeesForShift() - reads from shift.employees array
+   - assignEmployeeToShift() - adds to shift.employees array
+   - removeEmployeeFromShift() - removes from shift.employees array
+   - getShiftsForEmployee() - queries shifts with employee in employees array
+
+4. NEW FUNCTIONS
+   - createUsers() - creates test users
+   - getUserByUsername() - finds user by username
+   - createSession() - creates session object
+   - getSession() - retrieves and validates session
+   - destroySession() - removes session
+   - requireAuth() - middleware to protect routes
+   - securityLogger() - middleware to log access
+
+5. EMBEDDED ARRAYS IMPACT
+   - Updates use $addToSet and $pull operators
+   - Queries use $in operator
+   - No separate collection needed for assignments
+
+6. RISKS
+   - Data migration must preserve relationships
+   - ObjectId conversion from string IDs
+   - Session management without external libraries
+   - Session timeout extension on each request
+
+7. MIGRATION STEPS
+   a. Add empty employees array to all shifts
+   b. Populate employees array from assignments
+   c. Remove employeeId from employees
+   d. Remove shiftId from shifts
+   e. Drop assignments collection
