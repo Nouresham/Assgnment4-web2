@@ -1,0 +1,18 @@
+{
+  "name": "web2-asssg",
+  "version": "1.0.0",
+  "description": "- Username: admin\r - Password: admin123",
+  "main": "transform_db.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "mongodb": "^7.1.1"
+  }
+}
