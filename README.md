@@ -1,16 +1,29 @@
-# Assignment 5 - Schedule Management System
+# Assignment 4 - Schedule Management System
+
+## Overview
+A web-based employee scheduling system built with Node.js, Express, and MongoDB.
 
 ## Setup
-1. npm install
-2. Create .env file with your MongoDB details
-3. node create_users.js
-4. node app.js
+1. Install dependencies: `npm install`
+2. Create a `.env` file:
+
+3. 3. Create users: `node create_users.js`
+4. Start the app: `node app.js`
+5. Open: `http://localhost:3000`
 
 ## Test Credentials
-- admin / admin123
-- manager / manager123
+- Username: `admin` | Password: `admin123`
+- Username: `manager` | Password: `manager123`
 
-## New Features
-- Two-Factor Authentication (2FA) via email
-- Account lockout after 10 failed attempts
-- Employee document uploads (PDF only, max 2MB, max 5 per employee)
+## Features
+- User authentication with sessions and cookies
+- Add, delete employees
+- Add, delete shifts
+- Assign and unassign employees to shifts
+- Security logging to MongoDB
+
+## Tech Stack
+- Node.js
+- Express
+- MongoDB Atlas
+- Cookie-based session management
